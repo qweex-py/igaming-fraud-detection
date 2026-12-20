@@ -1,0 +1,10 @@
+SELECT device_id, COUNT(DISTINCT user_id) AS accounts
+FROM users
+WHERE device_id IS NOT NULL
+GROUP BY device_id
+HAVING COUNT(DISTINCT user_id) > 1
+ORDER BY accounts DESC;
+
+4859902	40
+9765102	2
+2713097	2
